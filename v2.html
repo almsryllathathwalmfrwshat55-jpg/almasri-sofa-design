@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>المصري لي تصميم</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111318;color:#fff;font-family:Tahoma,Arial}
+header{padding:20px;background:#1b1e26}.brand{font-size:26px;font-weight:bold;color:#d8b36a}header p{color:#aaa}
+main{padding:16px;max-width:900px;margin:auto}
+.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stage,.card{background:#1e222d;border:1px solid #333;border-radius:14px;padding:14px}.stage b{color:#d8b36a}
+.card{margin-top:16px}label{display:block;margin:14px 0 6px}input[type=range]{width:100%}
+select,input[type=color]{width:100%;padding:10px;border-radius:10px}
+#stageView{background:#0b0c10;border-radius:14px;padding:30px 10px;overflow:hidden}
+#sofa{margin:auto;position:relative;transition:.3s}#back{height:45%;border-radius:18px 18px 6px 6px}
+#seat{height:35%;border-radius:8px;margin-top:4px}.arm{position:absolute;bottom:0;width:14%;height:75%;border-radius:14px}
+#armR{right:-4%}#armL{left:-4%}#summary{line-height:2}
+</style></head><body>
+<header><div class="brand">المصري لي تصميم</div><p>Almasri Sofa Design | استوديو تصميم موديلات الكنب من الخشب حتى التشطيب</p></header>
+<main><div class="stages">
+<div class="stage"><b>1. الهيكل الخشبي</b><p>القاعدة والظهر والذراعان والدعامات والمقاسات</p></div>
+<div class="stage"><b>2. التجهيز الداخلي</b><p>النوابض والأحزمة ووسائل التثبيت</p></div>
+<div class="stage"><b>3. الإسفنج والتبطين</b><p>الكثافة والسماكة وتشكيل المقاعد والظهر</p></div>
+<div class="stage"><b>4. القماش والخياطة</b><p>الأقمشة والألوان والخياطة والزخارف</p></div>
+<div class="stage"><b>5. التشطيب النهائي</b><p>الأرجل والتفاصيل واللمسات النهائية</p></div></div>
+<div class="card"><h2>معاينة الموديل</h2><div id="stageView"><div id="sofa"><div id="back"></div><div id="seat"></div><div class="arm" id="armR"></div><div class="arm" id="armL"></div></div></div></div>
+<div class="card"><h2>أدوات التصميم - المقاسات</h2>
+<label>الطول: <span id="lv">220</span> سم</label><input type="range" id="len" min="120" max="320" value="220">
+<label>العمق: <span id="dv">95</span> سم</label><input type="range" id="dep" min="70" max="120" value="95">
+<label>ارتفاع الظهر: <span id="hv">90</span> سم</label><input type="range" id="hei" min="65" max="120" value="90">
+<label>عدد المقاعد</label><select id="seats"><option>1</option><option>2</option><option selected>3</option><option>4</option></select>
+<label>شكل الذراع</label><select id="arm"><option value="14px">مربع</option><option value="45px 45px 14px 14px">دائري</option><option value="8px 45px 14px 14px">مائل</option></select>
+<label>شكل الظهر</label><select id="bs"><option value="18px 18px 6px 6px">مستقيم</option><option value="60px 60px 6px 6px">مقوس</option><option value="6px">حاد</option></select>
+<label>التبطين</label><select id="cap"><option value="0">بدون كابيتونيه</option><option value="1">كابيتونيه</option></select>
+<label>لون القماش</label><input type="color" id="col" value="#b8a88f">
+<label>نوع الإسفنج</label><select id="foam"><option>كثافة 28</option><option>كثافة 33</option><option>كثافة 40</option><option>سوفت</option></select>
+<label>الأرجل</label><select id="leg"><option>خشب بني</option><option>أسود</option><option>ذهبي</option><option>بدون أرجل</option></select>
+<button onclick="sv()" style="width:100%;padding:13px;margin-top:12px;border:0;border-radius:12px;background:#d8b36a;font-weight:bold">حفظ التصميم في المكتبة</button>
+<button onclick="ld()" style="width:100%;padding:13px;margin-top:8px;border:0;border-radius:12px;background:#d8b36a;font-weight:bold">فتح آخر تصميم محفوظ</button></div>
+<div class="card"><h2>ملخص التصنيع</h2><div id="summary"></div></div></main>
+<script>
+const $=id=>document.getElementById(id);
+function draw(){let L=+$('len').value,D=+$('dep').value,H=+$('hei').value,C=$('col').value;
+$('lv').textContent=L;$('dv').textContent=D;$('hv').textContent=H;
+let s=$('sofa');s.style.width=Math.min(92,L/3.4)+'%';s.style.height=(H*1.7)+'px';
+['back','seat','armR','armL'].forEach(i=>$(i).style.background=C);
+$('back').style.borderRadius=$('bs').value;
+$('back').style.backgroundImage=$('cap').value=='1'?'radial-gradient(circle,rgba(0,0,0,.55) 3px,transparent 4px)':'none';
+$('back').style.backgroundSize='34px 30px';
+['armR','armL'].forEach(i=>$(i).style.borderRadius=$('arm').value);
+$('summary').innerHTML='الطول: '+L+' سم<br>العمق: '+D+' سم<br>ارتفاع الظهر: '+H+' سم<br>الإسفنج: '+$('foam').value+'<br>قاعدة الخشب: '+(L-20)+' × '+(D-15)+' سم<br>المقاعد: '+$('seats').value+'<br>الأرجل: '+$('leg').value;}
+const ids=['len','dep','hei','seats','arm','bs','cap','col','foam','leg'];
+function sv(){let o={};ids.forEach(i=>o[i]=$(i).value);localStorage.setItem('almasri',JSON.stringify(o));alert('تم حفظ التصميم')}
+function ld(){let o=JSON.parse(localStorage.getItem('almasri')||'{}');ids.forEach(i=>{if(o[i])$(i).value=o[i]});draw()}
+document.querySelectorAll('input,select').forEach(e=>e.oninput=draw);draw();
+</script></body></html>
